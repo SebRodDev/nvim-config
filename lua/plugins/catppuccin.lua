@@ -8,7 +8,6 @@ return {
         ---@type CatppuccinOptions
         opts = {
             flavour = "auto",
-            transparent_background = false,
             background = {
                 light = "latte",
                 dark = "mocha",
@@ -34,10 +33,10 @@ return {
                 end,
             },
         },
-        config = function(_, opts)
-            require("catppuccin").setup(opts)
-            vim.cmd.colorscheme("catppuccin")
-        end,
+        --config = function(_, opts)
+        --    require("catppuccin").setup(opts)
+        --    vim.cmd.colorscheme("catppuccin")
+        --end,
     },
     {
         "kdkasad/bg.nvim",
