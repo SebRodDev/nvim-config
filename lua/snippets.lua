@@ -40,3 +40,27 @@ vim.api.nvim_create_autocmd("FileType", {
         )
     end,
 })
+
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = { "cpp" },
+    callback = function()
+        vim.keymap.set(
+            "ia",
+            "comptemplate",
+            [[
+<c-o>:set paste
+#include </Users/sebastianrodriguez/stdc++.h>
+
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+}
+<c-o>:set nopaste
+<c-o>/<++><cr><c-o>c4l
+]],
+            { buffer = 0 }
+        )
+    end,
+})

@@ -24,6 +24,6 @@ return
                 },
             })
 
-            ColorMyPencils();
+            --ColorMyPencils();
         end
     }

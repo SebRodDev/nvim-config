@@ -127,6 +127,8 @@ vim.keymap.set("n", "<leader>ts", "<cmd>split | terminal<cr>", { desc = "Open te
 vim.keymap.set("n", "<leader>tv", "<cmd>vsplit | terminal<cr>", { desc = "Open terminal in vertical split" })
 vim.keymap.set("n", "<leader>tt", "<cmd>tabnew | terminal<cr>", { desc = "Open terminal in new tab" })
 
+-- 
+
 -- LSP keybindings
 vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("LspKeybindings", { clear = true }),
@@ -163,7 +165,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
         map("<leader>fe", function() Snacks.picker.diagnostics_buffer() end, "Search buffer diagnostics")
         map("<leader>fE", function() Snacks.picker.diagnostics() end, "Search diagnostics")
         map("<leader>ra", vim.lsp.buf.code_action, "Perform code action")
-        map("<leader>rf", vim.lsp.buf.format, "Format code")
         map("<leader>rr", vim.lsp.buf.rename, "Rename symbol")
 
         local borders_for_severity = require("kian").borders_for_severity
@@ -250,6 +251,8 @@ vim.keymap.set("n", "<leader>ds", dapdo({ "step_into" }), { desc = "Step into" }
 vim.keymap.set("n", "<leader>do", dapdo({ "step_out" }), { desc = "Step out" })
 vim.keymap.set("n", "<leader>dl", dapdo({ "run_last" }), { desc = "Re-run last configuration" })
 vim.keymap.set("n", "<leader>dr", dapdo({ "repl", "open" }), { desc = "Open REPL" })
+vim.keymap.set("n", "<leader>dr", dapdo({ "goto_" }), { desc = "Jump to line under cursor" })
+vim.keymap.set("n", "<leader>da", dapdo({ "run_to_cursor" }), { desc = "Run to cursor" })
 
 -- vim-easy-align keybindings
 vim.keymap.set({ "n", "v" }, "ga", "<Plug>(EasyAlign)", { desc = "Enter EasyAlign" })
@@ -329,5 +332,24 @@ Snacks.toggle({
     end
 
 }):map("<leader>ue")
+
+-- Format with conform
+vim.keymap.set({ "n", "v" }, "<leader>rf", function()
+    require("conform").format({ async = true })
+end, { desc = "Format file" })
+
+-- Toggle split/join
+vim.keymap.set("n", "<leader>rm", function()
+require("treesj").toggle()
+end, { desc = "Toggle split/join" })
+
+-- tab stuff
+vim.keymap.set("n", "<S-h>", "<cmd>BufferLineCyclePrev<CR>", { desc = "Prev buffer/tab" })
+vim.keymap.set("n", "<S-l>", "<cmd>BufferLineCycleNext<CR>", { desc = "Next buffer/tab" })
+vim.keymap.set("n", "<leader>x", "<cmd>bdelete<CR>", { desc = "Close current buffer" })
+vim.keymap.set("n", "<leader>1", "<cmd>BufferLineGoToBuffer 1<CR>", { desc = "Go to buffer 1" })
+vim.keymap.set("n", "<leader>2", "<cmd>BufferLineGoToBuffer 2<CR>", { desc = "Go to buffer 2" })
+vim.keymap.set("n", "<leader>3", "<cmd>BufferLineGoToBuffer 3<CR>", { desc = "Go to buffer 3" })
+vim.keymap.set("n", "<leader>4", "<cmd>BufferLineGoToBuffer 4<CR>", { desc = "Go to buffer 4" })
 
 -- vim: ft=lua sw=4 ts=4 et fdm=marker fmr={{{,}}} foldlevel=2

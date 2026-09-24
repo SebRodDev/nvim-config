@@ -17,27 +17,17 @@ return {
     "nvim-treesitter/nvim-treesitter",
     build = ":TSUpdate",
     config = function()
-      local ts = require("nvim-treesitter")
+      require("nvim-treesitter.configs").setup({
+        ensure_installed = parsers,
+        auto_install = true,
 
-      ts.setup({
-        -- install_dir = vim.fn.stdpath("data") .. "/site",
-      })
+        highlight = {
+          enable = true,
+        },
 
-      ts.install(parsers)
-
-      vim.api.nvim_create_autocmd("FileType", {
-        pattern = parsers,
-        callback = function()
-          -- Highlighting (Neovim core)
-          vim.treesitter.start()
-
-          -- Folding (Neovim core)
-          vim.wo.foldmethod = "expr"
-          vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-
-          -- Indentation (nvim-treesitter)
-          vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-        end,
+        indent = {
+          enable = true,
+        },
       })
     end,
   },
