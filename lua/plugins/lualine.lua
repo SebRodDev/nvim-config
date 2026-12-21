@@ -5,7 +5,7 @@ return {
         event = "VeryLazy",
         opts = {
             options = {
-                theme = "catppuccin",
+                theme = "everforest",
                 section_separators = "",
                 component_separators = "",
             },
